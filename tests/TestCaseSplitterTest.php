@@ -6,6 +6,7 @@ namespace DaveLiddament\TestSplitter\Tests;
 
 use DaveLiddament\TestSplitter\TestClassSplitter;
 use PHPUnit\Framework\Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 final class TestCaseSplitterTest extends TestCase
@@ -60,11 +61,8 @@ final class TestCaseSplitterTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider dataProvider
-     *
-     * @param array<int,string> $expectedTests
-     */
+    /** @param array<int,string> $expectedTests */
+    #[DataProvider('dataProvider')]
     public function testSplittingTests(int $set, int $of, array $expectedTests): void
     {
         $testCaseSplitter = new TestClassSplitter([
