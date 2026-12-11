@@ -14,6 +14,7 @@ return $config->setRiskyAllowed(true)
         '@Symfony' => true,
         '@Symfony:risky' => true,
         'array_syntax' => ['syntax' => 'short'],
+        'declare_strict_types' => true,
         'no_useless_else' => true,
         'no_useless_return' => true,
         'ordered_imports' => true,

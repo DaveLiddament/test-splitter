@@ -7,18 +7,6 @@ services:
     volumes:
       - .:/app:delegated
     networks: []
-  php81:
-    build:
-      args:
-        PHP_VERSION: "8.1-"
-    extends:
-      service: latest
-  php82:
-    build:
-      args:
-        PHP_VERSION: "8.2-"
-    extends:
-      service: latest
   php83:
     build:
       args:
@@ -36,6 +24,13 @@ services:
     build:
       args:
         PHP_VERSION: "8.5-"
+        XDEBUG_ENABLED: 0
+    extends:
+      service: latest
+  php86:
+    build:
+      args:
+        PHP_VERSION: "8.6-"
         XDEBUG_ENABLED: 0
     extends:
       service: latest
