@@ -6,6 +6,7 @@ namespace DaveLiddament\TestSplitter\Tests;
 
 use DaveLiddament\TestSplitter\TestNameExtractor;
 use PHPUnit\Framework\Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 final class TestNameExtractorTest extends TestCase
@@ -56,11 +57,8 @@ EOL;
         ];
     }
 
-    /**
-     * @dataProvider dataProvider
-     *
-     * @param array<int,string> $expectedTestNames
-     */
+    /** @param array<int,string> $expectedTestNames */
+    #[DataProvider('dataProvider')]
     public function testNameExtractor(string $input, array $expectedTestNames): void
     {
         $testNameExtractor = new TestNameExtractor();

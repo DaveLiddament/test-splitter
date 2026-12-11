@@ -7,6 +7,7 @@ namespace DaveLiddament\TestSplitter\Tests;
 use DaveLiddament\TestSplitter\CliArgumentParser;
 use DaveLiddament\TestSplitter\InvalidArgumentsException;
 use PHPUnit\Framework\Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 final class CliArgumentParserTest extends TestCase
@@ -102,11 +103,8 @@ final class CliArgumentParserTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider invalidArgumentsDataProvider
-     *
-     * @param array<int,string> $args
-     */
+    /** @param array<int,string> $args */
+    #[DataProvider('invalidArgumentsDataProvider')]
     public function testInvalidArguments(array $args): void
     {
         $this->expectException(InvalidArgumentsException::class);
@@ -129,11 +127,8 @@ final class CliArgumentParserTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider validArgumentsDataProvider
-     *
-     * @param array<int,string> $args
-     */
+    /** @param array<int,string> $args */
+    #[DataProvider('validArgumentsDataProvider')]
     public function testValidArguments(int $expectedNumerator, int $expectedDenominator, array $args): void
     {
         $cliArguments = new CliArgumentParser($args);
